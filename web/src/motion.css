@@ -1,0 +1,213 @@
+/* Port of the original finite motion to React. No navigation progress overlay. */
+@layer components {
+  :root {
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero,
+  .dashboard-columns > *,
+  .collection-card,
+  .stats-row > .metric {
+    animation: content-arrive 520ms var(--motion-ease) both;
+  }
+  .page-heading,
+  .auth-form-wrap,
+  .page-enter > .panel {
+    animation: content-arrive 420ms var(--motion-ease) both;
+  }
+  .metric:nth-child(2),
+  .collection-card:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .metric:nth-child(3),
+  .collection-card:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .metric:nth-child(4),
+  .collection-card:nth-child(4) {
+    animation-delay: 165ms;
+  }
+  .collection-card:nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+  .dashboard-columns > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .category-fill {
+    transform-origin: left center;
+    animation: category-grow 650ms var(--motion-ease) both;
+  }
+  .notification-panel,
+  details[open] > div,
+  dialog[open] {
+    animation: popup-arrive 240ms var(--motion-ease) both;
+  }
+  dialog::backdrop {
+    animation: backdrop-arrive 200ms ease both;
+  }
+  tbody > tr {
+    animation: item-arrive 280ms var(--motion-ease) both;
+  }
+  tbody > tr:nth-child(2) {
+    animation-delay: 25ms;
+  }
+  tbody > tr:nth-child(3) {
+    animation-delay: 50ms;
+  }
+  tbody > tr:nth-child(4) {
+    animation-delay: 75ms;
+  }
+  tbody > tr:nth-child(5) {
+    animation-delay: 100ms;
+  }
+  [role='alert'],
+  .auth-form-wrap [role='status'] {
+    animation: content-arrive 300ms var(--motion-ease) both;
+  }
+  .btn,
+  .icon-button,
+  .nav-link,
+  .nav-link > span,
+  .collection-card,
+  .collection-icon,
+  .metric {
+    transition:
+      translate 180ms var(--motion-ease),
+      scale 180ms var(--motion-ease),
+      rotate 180ms var(--motion-ease),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      color 180ms ease;
+  }
+  .field input,
+  .field select,
+  .field textarea,
+  .input,
+  tbody > tr {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .btn:not(:disabled):active,
+  .icon-button:not(:disabled):active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not(:disabled):hover,
+    .icon-button:not(:disabled):hover {
+      translate: 0 -2px;
+    }
+    .collection-card:hover {
+      translate: 0 -4px;
+      border-color: #9ec5ed;
+      box-shadow: 0 10px 24px #173f6b0d;
+    }
+    .collection-card:hover .collection-icon {
+      rotate: -8deg;
+      scale: 1.12;
+    }
+    .metric:hover {
+      background-color: #edf4fb;
+    }
+    .nav-link:hover > span {
+      translate: 0 -2px;
+      rotate: -6deg;
+    }
+    tbody > tr:hover {
+      background-color: #edf4fb;
+    }
+  }
+  @keyframes content-arrive {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes category-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes popup-arrive {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes item-arrive {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes backdrop-arrive {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion='full'])
+      :is(
+        .page-enter,
+        .page-enter *,
+        .auth-form-wrap,
+        .auth-form-wrap *,
+        .btn,
+        .icon-button,
+        .nav-link,
+        .nav-link > span,
+        .notification-panel,
+        details[open] > div,
+        dialog[open]
+      ),
+    :root:not([data-motion='full']) dialog::backdrop {
+      animation: none !important;
+      transition: none !important;
+      translate: none !important;
+      scale: none !important;
+      rotate: none !important;
+    }
+  }
+  :root[data-motion='off']
+    :is(
+      .page-enter,
+      .page-enter *,
+      .auth-form-wrap,
+      .auth-form-wrap *,
+      .btn,
+      .icon-button,
+      .nav-link,
+      .nav-link > span,
+      .notification-panel,
+      details[open] > div,
+      dialog[open],
+      .sidebar,
+      .spinner
+    ),
+  :root[data-motion='off'] dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
+}

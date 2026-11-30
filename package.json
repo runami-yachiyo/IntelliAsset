@@ -1,0 +1,67 @@
+{
+  "name": "intelliasset",
+  "version": "2.0.0",
+  "description": "Personal asset manager using React, TypeScript, Tailwind, Axios, Express, Zod, Prisma and PostgreSQL",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "tsx watch backend/src/server.ts",
+    "check": "node node_modules/typescript/bin/tsc -p tsconfig.server.json --noEmit && node node_modules/typescript/bin/tsc -p web/tsconfig.json",
+    "test": "node --test tests/http.test.js && node tests/stack.cjs && node tests/security.cjs && node tests/client-security.cjs",
+    "test:integration": "node tests/stack.cjs",
+    "test:ui": "node tests/react-browser.cjs",
+    "test:browser": "node tests/react-browser.cjs",
+    "migrate": "node scripts/migrate.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "node scripts/prisma.cjs generate && node node_modules/typescript/bin/tsc -p tsconfig.server.json && node node_modules/typescript/bin/tsc -p web/tsconfig.json && node node_modules/vite/bin/vite.js build",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.server.json --noEmit && node node_modules/typescript/bin/tsc -p web/tsconfig.json",
+    "dev:web": "vite --host 127.0.0.1",
+    "prisma:pull": "node scripts/prisma.cjs db pull",
+    "prisma:generate": "node scripts/prisma.cjs generate",
+    "test:security": "node tests/security.cjs && node tests/client-security.cjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "axios": "1.21.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.16.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/bcrypt": "6.0.0",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "jsdom": "26.1.0",
+    "playwright": "1.62.1",
+    "prettier": "3.6.2",
+    "prisma": "6.19.3",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.2"
+    }
+  }
+}

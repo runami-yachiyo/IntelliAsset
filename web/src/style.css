@@ -1,0 +1,319 @@
+@import 'tailwindcss';
+@import './motion.css';
+@import './auth.css';
+@font-face {
+  font-family: 'TH Sarabun New';
+  src: url('/assets/fonts/THSarabunNew.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+  size-adjust: 125%;
+}
+@font-face {
+  font-family: 'TH Sarabun New';
+  src: url('/assets/fonts/THSarabunNew Bold.ttf') format('truetype');
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+  size-adjust: 125%;
+}
+@font-face {
+  font-family: 'TH Sarabun New Numbers';
+  src: url('/assets/fonts/THSarabunNew.ttf') format('truetype');
+  font-display: swap;
+  unicode-range: U+0020-0040, U+0E00-0E7F;
+  size-adjust: 125%;
+}
+@theme {
+  --font-sans: 'TH Sarabun New', 'Segoe UI', Tahoma, sans-serif;
+  --color-paper: #f4f8fd;
+  --color-ink: #203247;
+  --color-sage: #2563a6;
+}
+@layer components {
+  html {
+    background: #f4f8fd;
+    color: #203247;
+    font-family: var(--font-sans);
+  }
+  body {
+    margin: 0;
+    font-size: 14px;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    outline-offset: 4px;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #387fc2;
+  }
+  .brand {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #526d88;
+    margin-bottom: 12px;
+  }
+  .panel {
+    min-width: 0;
+    border: 1px solid #dce6f1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 39px;
+    border: 1px solid #cfdfef;
+    border-radius: 7px;
+    background: #fff;
+    padding: 9px 15px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #2563a6;
+    transition:
+      background-color 0.18s,
+      transform 0.18s;
+  }
+  .btn:hover:not(:disabled) {
+    background: #eaf3fc;
+  }
+  .btn-primary {
+    background: #2563a6;
+    border-color: #2563a6;
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #174b82;
+  }
+  .btn-small {
+    min-height: 30px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .icon-button {
+    height: 36px;
+    width: 36px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid #dce6f1;
+    border-radius: 50%;
+    background: #f4f8fd;
+    color: #46749f;
+    flex-shrink: 0;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #52677d;
+  }
+  .field input,
+  .field select,
+  .field textarea,
+  .input {
+    width: 100%;
+    border: 1px solid #cbdced;
+    border-radius: 7px;
+    background: #fff;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #203247;
+    min-height: 41px;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus,
+  .input:focus {
+    outline: 2px solid #9ec5ed;
+    outline-offset: 1px;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .table-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+  }
+  th {
+    padding: 12px 14px;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    background: #edf4fb;
+    color: #526d88;
+    white-space: nowrap;
+  }
+  td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #e7eef6;
+    vertical-align: middle;
+  }
+  td:first-child {
+    min-width: 140px;
+  }
+  td a:hover {
+    text-decoration: underline;
+  }
+  .stat {
+    font-family: 'TH Sarabun New Numbers', 'Segoe UI', sans-serif;
+  }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 228px;
+    z-index: 40;
+    background: #e8f1fb;
+    border-right: 1px solid #d5e2f0;
+    padding: 29px 19px 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #526d88;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    background: #cfe3f9;
+    color: #174b82;
+  }
+  .topbar {
+    min-height: 77px;
+    padding: 14px 26px;
+    border-bottom: 1px solid #dce6f1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f4f8fd;
+  }
+  .notification-panel {
+    position: absolute;
+    right: -45px;
+    top: 50px;
+    z-index: 30;
+    width: min(320px, 90vw);
+    max-height: 65vh;
+    overflow: auto;
+    border: 1px solid #d1e1f1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px #173f6b16;
+  }
+  .note {
+    border: 1px solid #d1e1f1;
+    border-radius: 8px;
+    background: #eaf3fc;
+    padding: 16px;
+    color: #315e8a;
+  }
+  .spinner {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: spin 0.7s linear infinite;
+  }
+  .page-enter {
+    animation: arrive 0.32s ease both;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.4;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (min-width: 768px) {
+    .sidebar {
+      transform: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .topbar {
+      padding: 12px 14px;
+      min-height: 65px;
+      gap: 3px;
+    }
+    .topbar > div:last-child {
+      gap: 7px;
+    }
+    .panel {
+      padding: 19px;
+    }
+    .brand {
+      font-size: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion='full']) .page-enter,
+    :root:not([data-motion='full']) .spinner {
+      animation: none;
+    }
+    :root:not([data-motion='full']) .sidebar,
+    :root:not([data-motion='full']) .btn {
+      transition: none;
+    }
+  }
+}
