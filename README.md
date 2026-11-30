@@ -88,4 +88,4 @@ AI ออนไลน์และการแจ้งเตือนอีเ�
 ## GitHub
 https://github.com/runami-yachiyo/IntelliAsset
 
-Repository เป็นแบบ Private ต้องเชิญบัญชี GitHub ของอาจารย์ก่อนเปิดตรวจ
+Repository เป็นแบบ Public สามารถเปิดดูและดาวน์โหลดโค้ดได้ผ่านลิงก์
