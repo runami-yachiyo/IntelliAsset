@@ -86,5 +86,6 @@ HTTP 4, API 51, Security 47, Client 12 และ Browser 37 ข้อผ่า�
 AI ออนไลน์และการแจ้งเตือนอีเมล/มือถือไม่ใช่ส่วนที่สาธิตว่าทำงานแล้ว
 
 ## GitHub
-ยังไม่ได้กำหนด remote repository ในโฟลเดอร์งาน
-กรุณาเพิ่ม URL repository จริงใน ../GITHUB-LINK.txt ก่อนส่งงาน
+https://github.com/runami-yachiyo/IntelliAsset
+
+Repository เป็นแบบ Private ต้องเชิญบัญชี GitHub ของอาจารย์ก่อนเปิดตรวจ
